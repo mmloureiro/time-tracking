@@ -1,0 +1,6 @@
+doctrine_migrations:
+    migrations_paths:
+        'App\TimeTracking\Infrastructure\Persistence\Doctrine\Migrations': '%kernel.project_dir%/src/TimeTracking/Infrastructure/Persistence/Doctrine/Migrations'
+        'App\Employees\Infrastructure\Persistence\Doctrine\Migrations': '%kernel.project_dir%/src/Employees/Infrastructure/Persistence/Doctrine/Migrations'
+
+    enable_profiler: '%kernel.debug%'

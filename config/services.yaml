@@ -1,0 +1,42 @@
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/*/Domain/Entity/'
+            - '../src/*/Domain/ValueObject/'
+            - '../src/*/Domain/Event/'
+            - '../src/*/Infrastructure/Persistence/Doctrine/Migrations/'
+            - '../src/Kernel.php'
+
+    # Command Bus
+    App\Shared\Domain\Bus\Command\CommandBus:
+        class: App\Shared\Infrastructure\Bus\Command\SymfonyCommandBus
+        arguments:
+            $commandBus: '@messenger.bus.commands'
+
+    # Query Bus
+    App\Shared\Domain\Bus\Query\QueryBus:
+        class: App\Shared\Infrastructure\Bus\Query\SymfonyQueryBus
+        arguments:
+            $queryBus: '@messenger.bus.queries'
+
+    # Command Handlers
+    App\TimeTracking\Application\:
+        resource: '../src/TimeTracking/Application/'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.commands' }
+
+    App\Employees\Application\:
+        resource: '../src/Employees/Application/'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.commands' }
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
